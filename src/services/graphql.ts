@@ -1,5 +1,5 @@
 import { ApolloClient, InMemoryCache, gql, createHttpLink } from '@apollo/client';
-import type { Note, CreateNoteInput, UpdateNoteInput, ExportResult } from '../types/Note';
+import type { Note, ExportResult } from '../types/Note';
 
 // Configure Apollo Client
 const httpLink = createHttpLink({

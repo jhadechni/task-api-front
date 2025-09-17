@@ -5,8 +5,8 @@ import { Pencil, FileDown, Trash2, LoaderCircle } from 'lucide-react';
 
 interface NoteCardProps {
   note: Note;
-  onUpdate: (id: string, data: { title?: string; content?: string; tags?: string[] }) => Promise<void>;
-  onDelete: (id: string) => Promise<void>;
+  onUpdate: (id: string, data: { title?: string; content?: string; tags?: string[] }) => Promise<Note>;
+  onDelete: (id: string) => Promise<boolean>;
   onExport: (id: string) => Promise<void>;
   isUpdating?: boolean;
   isDeleting?: boolean;

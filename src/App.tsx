@@ -1,4 +1,3 @@
-import React from 'react';
 import { ApolloProvider } from '@apollo/client/react';
 import { client } from './services/graphql';
 import { Layout } from './components/Layout';
