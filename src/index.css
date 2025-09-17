@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Shadows+Into+Light&family=Caveat:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Enhanced Sticky Note Colors */
+  --mint-green: linear-gradient(135deg, #C7EBB3 0%, #B5D9A0 100%);
+  --baby-pink: linear-gradient(135deg, #FFD5F8 0%, #F8BBE6 100%);
+  --beige-peach: linear-gradient(135deg, #F4DFCD 0%, #E8C5A0 100%);
+  --lavender: linear-gradient(135deg, #E6E6FA 0%, #D8BFD8 100%);
+  --light-yellow: linear-gradient(135deg, #FFFACD 0%, #F0E68C 100%);
+  --light-blue: linear-gradient(135deg, #E0F6FF 0%, #B8E6FF 100%);
+  
+  /* Solid colors for borders and accents */
+  --mint-solid: #B5D9A0;
+  --pink-solid: #F8BBE6;
+  --peach-solid: #E8C5A0;
+  --lavender-solid: #D8BFD8;
+  --yellow-solid: #F0E68C;
+  --blue-solid: #B8E6FF;
+  
+  --board-bg: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%);
+  --text-primary: #2D3748;
+  --text-secondary: #4A5568;
+
+  /* Enhanced shadows */
+  --shadow-light: rgba(0, 0, 0, 0.08);
+  --shadow-medium: rgba(0, 0, 0, 0.12);
+  --shadow-dark: rgba(0, 0, 0, 0.16);
+  --shadow-intense: rgba(0, 0, 0, 0.24);
+  --border-subtle: rgba(45, 55, 72, 0.08);
+
+  /* Cork board enhanced */
+  --cork-bg: linear-gradient(135deg, #F4DFCD 0%, #E8C5A0 100%);
+  --pin-shadow: rgba(45, 55, 72, 0.3);
+
+  /* Enhanced note shadows */
+  --note-shadow: 0 4px 12px var(--shadow-light), 0 8px 24px var(--shadow-medium);
+  --note-shadow-hover: 0 8px 20px var(--shadow-medium), 0 16px 40px var(--shadow-dark);
+  --note-shadow-intense: 0 12px 28px var(--shadow-dark), 0 20px 48px var(--shadow-intense);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--board-bg);
+  min-height: 100vh;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Enhanced custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(244, 223, 205, 0.3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--mint-solid) 0%, var(--peach-solid) 100%);
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #A5C990 0%, #D8B590 100%);
+  box-shadow: 0 2px 4px var(--shadow-light);
+}
+
+/* Enhanced handwritten fonts */
+.handwritten {
+  font-family: 'Shadows Into Light', cursive;
+}
+
+.handwritten-alt {
+  font-family: 'Caveat', cursive;
+}
+
+/* Enhanced sticky note colors with gradients */
+.note-mint {
+  background: var(--mint-green);
+  border: 1px solid var(--mint-solid);
+}
+
+.note-pink {
+  background: var(--baby-pink);
+  border: 1px solid var(--pink-solid);
+}
+
+.note-peach {
+  background: var(--beige-peach);
+  border: 1px solid var(--peach-solid);
+}
+
+.note-lavender {
+  background: var(--lavender);
+  border: 1px solid var(--lavender-solid);
+}
+
+.note-yellow {
+  background: var(--light-yellow);
+  border: 1px solid var(--yellow-solid);
+}
+
+.note-blue {
+  background: var(--light-blue);
+  border: 1px solid var(--blue-solid);
+}
+
+/* Enhanced cork board background */
+.cork-board {
+  background: var(--board-bg);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0,0,0,0.03) 1px, transparent 1px),
+    radial-gradient(circle at 80% 80%, rgba(0,0,0,0.03) 1px, transparent 1px),
+    radial-gradient(circle at 40% 60%, rgba(0,0,0,0.02) 0.5px, transparent 0.5px);
+  background-size: 60px 60px, 60px 60px, 30px 30px;
+  position: relative;
+}
+
+.cork-board::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Enhanced pin effect */
+.pin {
+  position: relative;
+}
+
+.pin::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle, #8B4513 30%, #D2691E  50%, #CD853F 70%);
+  border-radius: 50%;
+  box-shadow: 
+    0 2px 4px var(--pin-shadow),
+    inset 0 1px 2px rgba(255,255,255,0.3);
+  z-index: 10;
+  border: 2px solid #654321;
+}
+
+.pin::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 16px;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 30%, transparent 70%);
+  border-radius: 50%;
+  z-index: 11;
+}
+
+/* Enhanced animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stickyFloat {
+  0% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+}
+
+@keyframes noteWiggle {
+  0%, 100% {
+    transform: rotate(-1deg) scale(1);
+  }
+  25% {
+    transform: rotate(1deg) scale(1.02);
+  }
+  75% {
+    transform: rotate(-0.5deg) scale(1.01);
+  }
+}
+
+@keyframes gentleBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+  60% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-float {
+  animation: stickyFloat 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-wiggle {
+  animation: noteWiggle 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-bounce {
+  animation: gentleBounce 0.8s ease-in-out;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Enhanced sticky shadows */
+.sticky-shadow {
+  box-shadow: var(--note-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sticky-shadow:hover {
+  box-shadow: var(--note-shadow-hover);
+  transform: translateY(-3px) rotate(1deg) scale(1.02);
+}
+
+.sticky-shadow-intense {
+  box-shadow: var(--note-shadow-intense);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sticky-shadow-intense:hover {
+  box-shadow: var(--note-shadow-hover);
+  transform: translateY(-4px) rotate(0.5deg) scale(1.03);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button hover effects */
+.btn-hover-lift {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px var(--shadow-medium);
+}
+
+.btn-hover-lift:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px var(--shadow-light);
+}
