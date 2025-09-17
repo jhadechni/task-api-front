@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Note } from '../types/Note';
 import { NoteForm } from './NoteForm';
+import { Pencil, FileDown, Trash2, LoaderCircle } from 'lucide-react';
 
 interface NoteCardProps {
   note: Note;
@@ -60,19 +61,18 @@ export const NoteCard: React.FC<NoteCardProps> = ({
     });
   };
 
-  // Enhanced note color selection with more variety
   const getNoteColor = (id: string) => {
     const hash = id.split('').reduce((a, b) => {
       a = ((a << 5) - a) + b.charCodeAt(0);
       return a & a;
     }, 0);
-    const colors = ['note-mint', 'note-pink', 'note-peach', 'note-lavender', 'note-yellow', 'note-blue'];
+    const colors = ['note--mint', 'note--pink', 'note--peach', 'note--yellow', 'note--blue', 'note--white'];
     return colors[Math.abs(hash) % colors.length];
   };
 
   if (isEditing) {
     return (
-      <div className="bg-white rounded-lg p-6 shadow border">
+      <div className={`note-card ${getNoteColor(note.id)}`}>
         <h3 className="text-lg font-semibold mb-4">Edit Note</h3>
         <NoteForm
           initialData={{
@@ -90,38 +90,41 @@ export const NoteCard: React.FC<NoteCardProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-lg p-6 shadow border">
-      <div className="flex justify-between items-start mb-4">
-        <h3 className="text-lg font-semibold text-gray-900 flex-1">
+    <div className={`note-card ${getNoteColor(note.id)} note-pin`}>
+      <div className="flex justify-between items-start mb-2">
+        <h3 className="text-xl font-semibold text-gray-900 flex-1 pr-4 handwritten">
           {note.title}
         </h3>
-        <div className="flex space-x-2">
+        <div className="flex items-center space-x-1">
           <button
             onClick={() => setIsEditing(true)}
             disabled={isUpdating || isDeleting}
-            className="px-3 py-1 bg-blue-500 text-white rounded text-sm hover:bg-blue-600 disabled:opacity-50"
+            className="p-2 text-gray-600 hover:bg-black/10 rounded-full transition-colors disabled:opacity-50"
+            aria-label="Edit Note"
           >
-            Edit
+            <Pencil size={16} />
           </button>
           <button
             onClick={handleExport}
             disabled={isExporting}
-            className="px-3 py-1 bg-green-500 text-white rounded text-sm hover:bg-green-600 disabled:opacity-50"
+            className="p-2 text-gray-600 hover:bg-black/10 rounded-full transition-colors disabled:opacity-50"
+            aria-label="Export Note"
           >
-            {isExporting ? 'Exporting...' : 'Export'}
+            {isExporting ? <LoaderCircle size={16} className="animate-spin" /> : <FileDown size={16} />}
           </button>
           <button
             onClick={handleDelete}
             disabled={isDeleting || isUpdating}
-            className="px-3 py-1 bg-red-500 text-white rounded text-sm hover:bg-red-600 disabled:opacity-50"
+            className="p-2 text-red-500 hover:bg-red-500/10 rounded-full transition-colors disabled:opacity-50"
+            aria-label="Delete Note"
           >
-            {isDeleting ? 'Deleting...' : 'Delete'}
+            {isDeleting ? <LoaderCircle size={16} className="animate-spin" /> : <Trash2 size={16} />}
           </button>
         </div>
       </div>
 
-      <div className="text-gray-700 mb-4">
-        <pre className="whitespace-pre-wrap text-sm">{note.content}</pre>
+      <div className="text-gray-800 mb-4 leading-relaxed">
+        <pre className="whitespace-pre-wrap font-sans text-base">{note.content}</pre>
       </div>
 
       {note.tags && note.tags.length > 0 && (
@@ -129,7 +132,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
           {note.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded"
+              className="metadata-chip"
             >
               #{tag}
             </span>
@@ -137,7 +140,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
         </div>
       )}
 
-      <div className="flex justify-between text-xs text-gray-500 pt-4 border-t">
+      <div className="flex justify-between text-xs text-gray-500 pt-4 border-t border-black/10">
         <span>Created: {formatDate(note.createdAt)}</span>
         <span>Updated: {formatDate(note.updatedAt)}</span>
       </div>
